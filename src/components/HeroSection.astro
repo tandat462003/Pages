@@ -1,0 +1,121 @@
+---
+// Không cần import Button nữa, chúng ta sẽ tạo style trực tiếp
+---
+
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <!-- Thêm subtitle -->
+      <p class="hero-subtitle">HCTECH</p>
+
+      <!-- Cập nhật lại H1 và P -->
+      <h1>Giải pháp công nghệ ứng dụng AI tiên phong tại Việt Nam</h1>
+      <p class="hero-description">
+        Đồng hành cùng khách hàng trong hành trình chuyển đổi số toàn diện
+      </p>
+
+      <!-- Thay thế 2 nút bằng 1 nút duy nhất -->
+      <a href="/lien-he" class="hero-button"> Liên hệ ngay &gt; </a>
+    </div>
+    <div class="hero-visual">
+      <!-- Bỏ wrapper và border, chỉ giữ lại ảnh -->
+      <img
+        src="/src/assets/images/who.webp"
+        alt="AI Technology Platform"
+        class="hero-image"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- Toàn bộ CSS đã được làm lại cho khớp với thiết kế mới -->
+<style>
+  .hero-section {
+    background-color: #eaf5ff; /* Màu nền xanh dương rất nhạt */
+    padding: 100px 0;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+  }
+
+  /* --- Cập nhật phần Text --- */
+  .hero-subtitle {
+    color: var(--color-primary, #0056b3);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .hero-text h1 {
+    font-size: 3.2rem;
+    color: var(--color-heading, #1a2c4e);
+    line-height: 1.2;
+    font-weight: 900; /* Làm chữ đậm hơn */
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-text .hero-description {
+    font-size: 1.1rem;
+    color: var(--color-primary, #0056b3);
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* --- Style cho nút bấm mới --- */
+  .hero-button {
+    display: inline-block;
+    background-color: var(--color-primary, #0056b3);
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition:
+      background-color 0.3s ease,
+      transform 0.3s ease;
+  }
+  .hero-button:hover {
+    background-color: #004494;
+    transform: translateY(-2px);
+  }
+
+  /* --- Cập nhật phần hình ảnh --- */
+  .hero-visual {
+    text-align: center;
+  }
+  .hero-image {
+    max-width: 100%;
+    border-radius: 16px; /* Bo góc nhiều hơn */
+    box-shadow: 0 15px 40px -10px rgba(0, 86, 179, 0.2); /* Đổ bóng mềm mại */
+    display: block;
+  }
+
+  /* --- Cập nhật Responsive --- */
+  @media (max-width: 992px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 50px;
+    }
+    .hero-text {
+      order: 2; /* Đưa text xuống dưới trên mobile */
+    }
+    .hero-visual {
+      order: 1; /* Đưa ảnh lên trên trên mobile */
+    }
+    .hero-text .hero-description {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-text h1 {
+      font-size: 2.5rem;
+    }
+  }
+</style>

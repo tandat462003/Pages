@@ -1,0 +1,156 @@
+---
+/* không cần import gì thêm ở đây */
+---
+
+<section class="section-benefits">
+  <div class="container">
+    <h2 class="section-title">Lợi ích của Giải pháp</h2>
+
+    <div class="benefits-grid">
+      <!-- 1. Giảm tai nạn -->
+      <div class="benefit-item solution-card">
+        <div class="benefit-icon-circle tone-green">
+          <i class="fa-solid fa-chart-line benefit-icon" aria-hidden="true"></i>
+        </div>
+        <h4>Giảm tai nạn</h4>
+        <p>Giảm thiểu tai nạn giao thông.</p>
+      </div>
+
+      <!-- 2. Nâng cao ý thức -->
+      <div class="benefit-item solution-card">
+        <div class="benefit-icon-circle tone-red">
+          <i
+            class="fa-solid fa-triangle-exclamation benefit-icon"
+            aria-hidden="true"></i>
+        </div>
+        <h4>Nâng cao ý thức</h4>
+        <p>Nâng cao ý thức chấp hành luật giao thông.</p>
+      </div>
+
+      <!-- 3. An ninh trật tự -->
+      <div class="benefit-item solution-card">
+        <div class="benefit-icon-circle tone-blue">
+          <i class="fa-solid fa-shield-halved benefit-icon" aria-hidden="true"
+          ></i>
+        </div>
+        <h4>An ninh trật tự</h4>
+        <p>Tăng cường an ninh trật tự.</p>
+      </div>
+
+      <!-- 4. Tiết kiệm -->
+      <div class="benefit-item solution-card">
+        <div class="benefit-icon-circle tone-purple">
+          <i class="fa-regular fa-clock benefit-icon" aria-hidden="true"></i>
+        </div>
+        <h4>Tiết kiệm</h4>
+        <p>Tiết kiệm chi phí và thời gian.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-benefits {
+    background: #eef6ff; /* nền xanh rất nhạt giống ảnh */
+    padding: 4rem 1rem 5rem;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0f2f57;
+    margin: 0 0 2.25rem;
+  }
+
+  /* Grid 4 cột (co giãn đẹp trên mobile) */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+  }
+
+  /* Card */
+  .solution-card {
+    background: #fff;
+    border: 1.5px solid #cfe4ff; /* viền xanh nhạt */
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 2px 10px rgba(15, 47, 87, 0.05);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .solution-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(15, 47, 87, 0.1);
+    border-color: #9fc8ff;
+  }
+
+  .benefit-item h4 {
+    margin: 0.6rem 0 0.25rem;
+    font-weight: 700;
+    color: #0f2f57;
+  }
+  .benefit-item p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #4b5b70;
+  }
+
+  /* Vòng tròn icon – dùng biến màu cho từng tone */
+  .benefit-icon-circle {
+    --clr: #2a7fff; /* fallback */
+    width: 84px;
+    height: 84px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid color-mix(in srgb, var(--clr) 50%, white);
+    background: color-mix(in srgb, var(--clr) 12%, white);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--clr) 20%, transparent);
+  }
+  .benefit-icon {
+    font-size: 2rem;
+    color: var(--clr);
+  }
+
+  /* Màu icon (FREE) khớp ảnh/web gốc */
+  .tone-green {
+    --clr: #17b169;
+  } /* xanh lá */
+  .tone-red {
+    --clr: #e53935;
+  } /* đỏ */
+  .tone-blue {
+    --clr: #1e66ff;
+  } /* xanh dương */
+  .tone-purple {
+    --clr: #7c3aed;
+  } /* tím */
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .benefits-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .benefits-grid {
+      grid-template-columns: 1fr;
+    }
+    .benefit-icon-circle {
+      width: 74px;
+      height: 74px;
+    }
+  }
+</style>

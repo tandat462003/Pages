@@ -1,0 +1,148 @@
+---
+// src/components/TechAdvantageSection.astro
+
+// 1. Quản lý nội dung bằng mảng dữ liệu để code sạch sẽ và dễ chỉnh sửa
+const advantages = [
+  {
+    icon: "fa-solid fa-microchip", // Icon phù hợp hơn
+    title: "Công nghệ tiên tiến",
+    points: [
+      "Ứng dụng trí tuệ nhân tạo AI",
+      "Quy trình Agile và Scrum",
+      "Phát triển DevOps hiện đại", // Cập nhật text giống hình
+    ],
+  },
+  {
+    icon: "fa-solid fa-headset", // Icon phù hợp hơn
+    title: "Dịch vụ khách hàng",
+    points: [
+      "Hỗ trợ toàn diện 24/7",
+      "Tư vấn giải pháp chuyên sâu",
+      "Bảo mật thông tin tuyệt đối",
+    ],
+  },
+];
+---
+
+<section id="loi-the" class="section">
+  <div class="container">
+    <h2 class="section-title">Lợi thế công nghệ</h2>
+
+    <div class="grid">
+      {/* 2. Dùng map() để render các card từ dữ liệu */}
+      {
+        advantages.map((item) => (
+          <div class="advantage-card">
+            <div class="icon-wrapper">
+              <i class={item.icon} />
+            </div>
+
+            <div class="content-wrapper">
+              <h3>{item.title}</h3>
+              <ul>
+                {item.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding: 80px 0;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2f3d4c; /* Màu xanh đậm hơn */
+    margin-bottom: 60px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  /* --- CSS Cập nhật cho Card --- */
+  .advantage-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 24px; /* Bo góc nhiều hơn */
+    border: 1px solid #d0e6ff; /* Viền xanh dương rất nhạt */
+    box-shadow: 0 8px 30px -10px rgba(173, 216, 255, 0.5); /* Đổ bóng xanh nhạt */
+    display: flex;
+    align-items: flex-start; /* Căn lề trên */
+    gap: 25px;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .advantage-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px -12px rgba(0, 86, 179, 0.2);
+  }
+
+  /* --- CSS Mới cho Icon --- */
+  .icon-wrapper {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    background-color: #eaf5ff; /* Màu nền xanh nhạt */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-wrapper i {
+    font-size: 26px;
+    color: #0056b3; /* Màu icon xanh đậm */
+  }
+
+  /* --- CSS Cập nhật cho Nội dung --- */
+  .content-wrapper h3 {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+  li {
+    margin-bottom: 15px;
+    padding-left: 28px; /* Tăng khoảng cách để chứa icon mới */
+    position: relative;
+    font-size: 1rem;
+    color: #556270;
+  }
+  /* Bỏ dấu check cũ và thay bằng icon của Font Awesome */
+  li::before {
+    font-family: "Font Awesome 6 Free";
+    content: "\f00c"; /* Mã unicode cho icon check của Font Awesome */
+    font-weight: 900;
+    color: #0056b3; /* Màu xanh đồng bộ */
+    position: absolute;
+    left: 0;
+    top: 3px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

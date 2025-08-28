@@ -1,0 +1,47 @@
+---
+import Button from '../components/ui/Button.astro';
+---
+
+<section class="cta-section">
+  <div class="container cta-content">
+    <h2 class="cta-title">Đồng hành cùng chính quyền và doanh nghiệp</h2>
+    <p class="cta-subtitle">
+      HCTECH tự hào là đối tác tin cậy trong hành trình chuyển đổi số của các cơ quan nhà nước và
+      doanh nghiệp tại Việt Nam với hơn 10 năm kinh nghiệm.
+    </p>
+    <div class="cta-actions">
+      <Button href="/lien-he" text="Liên hệ tư vấn" variant="primary" />
+      <Button href="/du-an" text="Dự án tiêu biểu" variant="secondary" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    background-color: #ffffff; /* Nền trắng */
+  }
+
+  .cta-content {
+    max-width: 800px; /* Giới hạn độ rộng của nội dung cho dễ đọc */
+    text-align: center;
+  }
+
+  .cta-title {
+    font-size: 2.5rem; /* Tăng size chữ */
+    color: var(--color-heading);
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem; /* Khoảng cách giữa 2 nút */
+  }
+</style>

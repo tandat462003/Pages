@@ -1,0 +1,82 @@
+---
+// Component độc lập cho nút cuộn lên đầu trang
+---
+
+<a href="#" id="back-to-top" class="back-to-top" aria-label="Lên đầu trang">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</a>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    z-index: 1000;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .back-to-top:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-3px);
+    color: #fff;
+  }
+</style>
+
+<script>
+  // Mã JavaScript được đặt trực tiếp vào đây
+  const backToTopButton = document.getElementById('back-to-top');
+
+  if (backToTopButton) {
+    // Logic HIỆN/ẨN nút khi cuộn
+    const checkScrollVisibility = () => {
+      if (window.scrollY > 200) {
+        backToTopButton.classList.add('visible');
+      } else {
+        backToTopButton.classList.remove('visible');
+      }
+    };
+
+    window.addEventListener('scroll', checkScrollVisibility);
+    checkScrollVisibility(); // Check khi tải trang
+
+    // Logic CUỘN MƯỢT khi bấm nút
+    backToTopButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    });
+  }
+</script>

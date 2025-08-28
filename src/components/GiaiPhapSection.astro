@@ -1,0 +1,373 @@
+---
+import SectionTitle from './SectionTitle.astro';
+
+// Giao diện (Interface) cho dữ liệu
+interface Solution {
+  href: string;
+  image: string;
+  title: string;
+  description?: string;
+}
+interface Category {
+  categoryIcon: string;
+  categoryIconColor: string; // Thêm màu sắc cho icon
+  categoryTitle: string;
+  solutions: Solution[];
+}
+
+// --- DỮ LIỆU ĐÃ ĐƯỢC CẬP NHẬT HOÀN CHỈNH ---
+const data: Category[] = [
+  {
+    categoryIcon: 'fa-camera',
+    categoryIconColor: '#007bff', // Màu xanh dương
+    categoryTitle: 'Hệ Thống Camera',
+    solutions: [
+      {
+        href: '#',
+        image: '/src/assets/images/cam.webp',
+        title: 'Giám sát an toàn giao thông',
+        description:
+          'Hệ thống camera thông minh giám sát và quản lý an toàn giao thông trên các tuyến đường.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/cam1.webp',
+        title: 'Giám sát an ninh trật tự',
+        description:
+          'Giải pháp camera AI giám sát, phát hiện và cảnh báo các hành vi vi phạm an ninh trật tự.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/cam2.webp',
+        title: 'Giám sát trại giam',
+        description:
+          'Hệ thống giám sát chuyên dụng cho các cơ sở giam giữ với tính năng bảo mật cao.',
+      },
+    ],
+  },
+  {
+    categoryIcon: 'fa-triangle-exclamation',
+    categoryIconColor: '#ffc107', // Màu vàng
+    categoryTitle: 'Trung Tâm Ứng Cứu Sự Cố',
+    solutions: [
+      {
+        href: '#',
+        image: '/src/assets/images/trtam.webp',
+        title: 'Báo động tập trung',
+        description:
+          'Hệ thống quản lý và điều phối các cảnh báo khẩn cấp từ nhiều nguồn khác nhau.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/trtam1.webp',
+        title: 'Báo cháy khẩn cấp',
+        description:
+          'Giải pháp phát hiện và cảnh báo cháy tự động, kết nối trực tiếp với đơn vị PCCC.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/trtam2.webp',
+        title: 'Giám sát xe chuyên dụng',
+        description: 'Theo dõi và điều phối đội xe chuyên dụng phục vụ công tác ứng cứu khẩn cấp.',
+      },
+    ],
+  },
+  {
+    categoryIcon: 'fa-city',
+    categoryIconColor: '#20c997', // Màu xanh ngọc
+    categoryTitle: 'Đô thị thông minh',
+    solutions: [
+      {
+        href: '#',
+        image: '/src/assets/images/ds.webp',
+        title: 'Chuyển đổi số cấp phường xã',
+        description:
+          'Giải pháp chuyển đổi số toàn diện cho chính quyền cấp phường xã trong mô hình chính quyền địa phương 2 cấp.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/ds1.webp',
+        title: 'Khoa học và Công nghệ',
+        description: 'Giải pháp chuyển đổi số toàn diện cho lĩnh vực khoa học công nghệ.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/ds2.webp',
+        title: 'Nông nghiệp và Môi trường',
+        description: 'Ứng dụng công nghệ số trong quản lý nông nghiệp và bảo vệ môi trường.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/ds3.webp',
+        title: 'Giáo dục và Đào tạo',
+        description: 'Nền tảng số hóa quản lý và tổ chức đào tạo hiện đại.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/ds4.webp',
+        title: 'Văn hóa - Thể thao và Du lịch',
+        description: 'Giải pháp số hóa quản lý văn hóa và phát triển du lịch thông minh.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/ds5.webp',
+        title: 'Y tế',
+        description: 'Hệ thống quản lý y tế thông minh và chăm sóc sức khỏe toàn diện.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/ds6.webp',
+        title: 'Hạ tầng đô thị',
+        description: 'Giải pháp quản lý và giám sát hạ tầng đô thị thông minh.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/ds7.webp',
+        title: 'Công thương',
+        description: 'Nền tảng chuyển đổi số cho ngành công thương và thương mại điện tử.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/ds8.webp',
+        title: 'Ban quản lý các KCN',
+        description: 'Hệ thống quản lý và vận hành khu công nghiệp thông minh.',
+      },
+    ],
+  },
+  {
+    categoryIcon: 'fa-id-card',
+    categoryIconColor: '#DC3545',
+    categoryTitle: 'Nhận dạng & Xác thực',
+    solutions: [
+      {
+        href: '#',
+        image: '/src/assets/images/nd.webp',
+        title: 'Đo đếm lưu lượng giao thông',
+        description: 'Hệ thống thông minh đo lường và phân tích lưu lượng giao thông tự động.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/nd1.webp',
+        title: 'Điểm danh AI bằng khuôn mặt',
+        description: 'Giải pháp điểm danh tự động sử dụng công nghệ nhận diện khuôn mặt AI.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/nd2.webp',
+        title: 'Khám chữa bệnh từ xa',
+        description: 'Nền tảng tư vấn và khám chữa bệnh từ xa kết nối bác sĩ và bệnh nhân.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/nd3.webp',
+        title: 'Bệnh án điện tử',
+        description: 'Hệ thống quản lý bệnh án điện tử toàn diện cho cơ sở y tế.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/nd4.webp',
+        title: 'Khu công nghiệp thông minh',
+        description: 'Giải pháp quản lý và vận hành khu công nghiệp thông minh tích hợp.',
+      },
+      {
+        href: '#',
+        image: '/src/assets/images/nd5.webp',
+        title: 'Số hóa tài liệu',
+        description:
+          'Giải pháp chuyển đổi từ tài liệu giấy sang định dạng số, tối ưu hóa quản lý tài liệu.',
+      },
+    ],
+  },
+];
+---
+
+<!-- GiaiPhap -->
+<section class="solutions-section">
+  <div class="container">
+    <div class="main-icon-wrapper">
+      <i class="fa-solid fa-shield-halved"></i>
+    </div>
+    <SectionTitle title="Giải pháp của HCTECH" />
+
+    {
+      data.map((category) => (
+        <div class="solution-group">
+          <h3 class="group-title">
+            <i
+              class={`fa-solid ${category.categoryIcon}`}
+              style={`color: ${category.categoryIconColor};`}
+            />
+            {category.categoryTitle}
+          </h3>
+          <div class="solution-grid">
+            {category.solutions.map((sol) => (
+              <a href={sol.href} class="solution-card">
+                <div class="card-image-wrapper">
+                  <img src={sol.image} alt={sol.title} loading="lazy" />
+                </div>
+                <div class="card-content">
+                  <h3>{sol.title}</h3>
+                  {sol.description && <p class="solution-description">{sol.description}</p>}
+                  <div class="learn-more">Tìm hiểu thêm —</div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  /* --- CSS CHUNG --- */
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+  .solutions-section {
+    padding: 50px 0;
+    background-color: #f7f9fd;
+  }
+  .main-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    color: var(--color-primary);
+    font-size: 2.5rem;
+    margin-top: -30px;
+    margin-bottom: 20px;
+  }
+  .main-icon-wrapper i {
+    animation: rotate 10s linear infinite;
+    filter: drop-shadow(0 0 5px rgba(0, 123, 255, 0.5));
+  }
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* --- CSS PHẦN GIẢI PHÁP --- */
+  .solution-group {
+    margin-bottom: 50px;
+  }
+  .group-title {
+    font-size: 1.75rem;
+    color: var(--color-heading);
+    font-weight: 600;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+  }
+  .group-title i {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transform: scale(1);
+    transition: transform 0.3s ease;
+  }
+  .group-title:hover i {
+    transform: scale(1.2);
+  }
+  .solution-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .solution-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .solution-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  }
+  .card-image-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+  .card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card-content {
+    padding: 1.25rem;
+    text-align: left;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-content h3 {
+    font-size: 1.1rem;
+    color: var(--color-heading);
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+    min-height: 44px;
+  }
+  .solution-description {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    margin-top: 0;
+    margin-bottom: 0;
+    line-height: 1.5;
+    flex-grow: 1;
+  }
+  .learn-more {
+    font-size: 0.95rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+  /* --- CẬP NHẬT PHẦN CSS NÀY --- */
+  .learn-more {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 1rem;
+
+    /* Tạo hiệu ứng gradient cho chữ */
+    background-image: linear-gradient(to right, var(--color-primary), #007bff, #20c997, #00e8c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Cài đặt kích thước ban đầu để chuẩn bị cho hiệu ứng trượt */
+    background-size: 200% auto;
+
+    /* Thêm transition để hiệu ứng trượt mượt mà */
+    transition: background-position 0.5s ease-in-out;
+  }
+
+  .solution-card:hover .learn-more {
+    /* Di chuyển vị trí của gradient khi di chuột vào */
+    background-position: -100% 0;
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 992px) {
+    .solution-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 768px) {
+    .solution-grid {
+      grid-template-columns: 1fr;
+    }
+    .group-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>

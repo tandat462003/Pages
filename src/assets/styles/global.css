@@ -1,0 +1,85 @@
+/* --- BƯỚC 1: IMPORT FONT TỪ GOOGLE --- */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+:root {
+  --color-primary: #0d6efd;
+  --color-primary-dark: #0b5ed7;
+  --color-secondary: #f0f8ff;
+  --color-text: #343a40;
+  --color-text-secondary: #6c757d;
+  --color-heading: #0a2540; /* Đổi sang màu xanh đen đậm cho tiêu đề */
+  --color-background: #fff;
+  --color-border: #dee2e6;
+  /* --- BƯỚC 2: SỬ DỤNG FONT MỚI --- */
+  --font-primary: "Be Vietnam Pro", sans-serif;
+  --container-width: 1200px;
+  --section-padding: 80px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  margin: 0;
+  background-color: var(--color-background);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: var(--container-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem; /* Tăng padding 2 bên */
+  padding-right: 1.5rem;
+}
+
+section {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-heading);
+  /* --- BƯỚC 3: TĂNG ĐỘ ĐẬM CHO TIÊU ĐỀ --- */
+  font-weight: 700;
+  margin-top: 0;
+}
+
+.section {
+  padding: 80px 0;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 60px;
+}

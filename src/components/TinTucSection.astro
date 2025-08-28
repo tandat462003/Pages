@@ -1,0 +1,232 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import Button from '../components/ui/Button.astro';
+
+// 1. Cấu trúc dữ liệu được mở rộng để chứa đầy đủ thông tin
+interface Post {
+  href: string;
+  image: string;
+  category: string;
+  date: string;
+  title: string;
+  description: string;
+  tags: string[];
+}
+
+// 2. Dữ liệu được cập nhật theo mẫu giao diện mới
+const posts: Post[] = [
+  {
+    href: '/tin-tuc/hctech-hop-tac-cung-so-khoa-hoc-cong-nghe-hue',
+    image: '/src/assets/images/new.webp', // Nhớ thay bằng ảnh của bạn
+    category: 'VỀ HCTECH',
+    date: '13 tháng 8, 2025',
+    title: 'HCTECH hợp tác cùng Sở Khoa học Công nghệ Huế triển khai mô hình...',
+    description:
+      'HCTECH và Sở KH&CN Huế triển khai hợp tác phát triển mô hình đô thị thông minh giai đoạn 2, tích hợp AI vào hệ thống điều hành...',
+    tags: ['Đô thị thông minh', 'Chuyển đổi số', 'Huế'],
+  },
+  {
+    href: '/tin-tuc/hctech-trinh-bay-giai-phap-chuyen-doi-so-tai-ubnd-huyen-cuchi',
+    image: '/src/assets/images/new1.webp', // Nhớ thay bằng ảnh của bạn
+    category: 'VỀ HCTECH',
+    date: '12 tháng 2, 2025',
+    title: 'HCTECH trình bày giải pháp chuyển đổi số tại UBND Huyện Củ Chi',
+    description:
+      'HCTECH trình bày các giải pháp chuyển đổi số toàn diện tại UBND Huyện Củ Chi, tập trung vào hệ thống IOC, camera AI và bản...',
+    tags: ['Chuyển đổi số', 'UBND Củ Chi', 'TPHCM'],
+  },
+  {
+    href: '/tin-tuc/hctech-trinh-bay-giai-phap-chuyen-doi-so-tai-ubnd-quan-1',
+    image: '/src/assets/images/new2.webp', // Nhớ thay bằng ảnh của bạn
+    category: 'VỀ HCTECH',
+    date: '7 tháng 1, 2025',
+    title: 'HCTECH trình bày giải pháp chuyển đổi số tại UBND Quận 1,...',
+    description:
+      'HCTECH trình bày các giải pháp chuyển đổi số toàn diện tại UBND Quận 1, tập trung vào phần mềm cơ sở dữ liệu dùng chung và cá...',
+    tags: ['Chuyển đổi số', 'UBND Quận 1', 'TPHCM'],
+  },
+];
+---
+
+<section class="news-section">
+  <div class="container">
+    <SectionTitle title="Tin tức & Hoạt động" />
+    <p class="section-subtitle">
+      Cập nhật những tin tức mới nhất về hoạt động và thành tựu của HCTECH
+    </p>
+
+    <div class="news-grid">
+      {
+        posts.map((post) => (
+          <div class="news-card">
+            <a href={post.href} class="news-card-image-link">
+              <img src={post.image} alt={post.title} loading="lazy" />
+            </a>
+            <div class="news-card-content">
+              <p class="news-card-meta">
+                {post.category} | {post.date}
+              </p>
+              <h3 class="news-card-title">
+                <a href={post.href}>{post.title}</a>
+              </h3>
+              <p class="news-card-description">{post.description}</p>
+              <div class="news-card-tags">
+                {post.tags.map((tag) => (
+                  <span class="news-card-tag">{tag}</span>
+                ))}
+              </div>
+              <a href={post.href} class="news-card-readmore">
+                Đọc thêm >
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="view-more">
+      <Button href="/tin-tuc" text="Xem tất cả tin tức →" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-subtitle {
+    text-align: center;
+    max-width: 600px;
+    margin: -20px auto 40px;
+    color: var(--color-text-secondary);
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .view-more {
+    text-align: center;
+    margin-top: 50px;
+  }
+
+  .news-card {
+    background-color: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .news-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .news-card-image-link img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+
+  .news-card-content {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .news-card-meta {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    margin: 0 0 0.75rem;
+    font-weight: 500;
+  }
+
+  .news-card-title a {
+    font-size: 1.15rem;
+    color: var(--color-heading);
+    text-decoration: none;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .news-card-description {
+    font-size: 0.95rem;
+    color: var(--color-text);
+    margin: 0.75rem 0 1rem;
+    line-height: 1.6;
+    flex-grow: 1;
+  }
+
+  .news-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .news-card-tag {
+    background-color: #f1f3f5;
+    color: #495057;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* --- PHẦN ĐÃ ĐƯỢC DỌN DẸP VÀ TỐI ƯU --- */
+  .news-card-readmore {
+    --c1: #1f7aff;
+    --c2: #00d2ff;
+    --c3: #00ff9c;
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    background: linear-gradient(100deg, var(--c1), var(--c2), var(--c3));
+    background-size: 220% 100%;
+    background-position: 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition:
+      background-position 0.5s cubic-bezier(0.25, 0.8, 0.25, 1),
+      text-shadow 0.35s ease,
+      transform 0.2s ease;
+  }
+
+  .news-card-readmore:hover {
+    background-position: 100% 0;
+    text-shadow: 0 0 18px rgba(0, 210, 255, 0.35);
+  }
+
+  .news-card-readmore:active {
+    transform: translateY(1px);
+  }
+
+  .news-card-readmore:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 210, 255, 0.25);
+    border-radius: 6px;
+  }
+  /* --- KẾT THÚC PHẦN TỐI ƯU --- */
+
+  @media (max-width: 992px) {
+    .news-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .news-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

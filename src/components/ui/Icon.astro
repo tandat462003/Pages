@@ -1,0 +1,18 @@
+---
+interface Props {
+  name: string; // class FA ví dụ "fa-solid fa-road"
+  size?: string; // ví dụ "2rem"
+  color?: string; // màu trực tiếp
+  className?: string; // extra class
+}
+
+const {
+  name,
+  size = "1.5rem",
+  color = "currentColor",
+  className = "",
+} = Astro.props;
+---
+
+<i class={`${name} ${className}`} style={`font-size:${size}; color:${color};`}
+></i>

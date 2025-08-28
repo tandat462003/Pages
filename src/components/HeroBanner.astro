@@ -1,0 +1,223 @@
+---
+// Phần "script" của Astro, có thể để trống nếu không cần xử lý logic
+---
+
+<section class="hero-section">
+  <div class="container hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">Giải pháp công nghệ ứng dụng trí tuệ nhân tạo</h1>
+      <p class="hero-description">
+        HCTECH cung cấp các giải pháp chuyển đổi số toàn diện cho chính quyền và
+        doanh nghiệp, góp phần xây dựng đô thị thông minh hiện đại.
+      </p>
+    </div>
+
+    <div class="hero-cta">
+      <div class="hero-logo">
+        <span class="logo-hc">HC</span><span class="logo-tech">TECH</span>
+      </div>
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary">Liên hệ tư vấn</a>
+        <a href="#" class="btn btn-outline">Giải pháp của chúng tôi</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  /* Ưu điểm lớn của Astro:
+    Tất cả CSS trong thẻ <style> này được "scoped" (phạm vi hóa) mặc định.
+    Nghĩa là nó chỉ ảnh hưởng đến các phần tử HTML trong file này mà thôi,
+    không sợ xung đột với các file component khác.
+  */
+
+  /* Định nghĩa các biến màu để dễ quản lý */
+  :root {
+    --hero-bg-start: #eaf7ff;
+    --hero-bg-end: #d8eefe;
+    --hero-text-dark: #0d2e61;
+    --hero-primary-blue: #007bff;
+    --logo-teal: #28c6d5;
+    --logo-dark-gray: #4a5a67;
+  }
+
+  /* --- Cấu trúc và nền --- */
+  .hero-section {
+    background: linear-gradient(
+      to right,
+      var(--hero-bg-start),
+      var(--hero-bg-end)
+    );
+    padding: 80px 0;
+    overflow: hidden;
+  }
+
+  /* Lưu ý: class .container thường được định nghĩa global. 
+    Nếu bạn đã có .container ở file CSS toàn cục, bạn có thể xóa nó ở đây.
+  */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  /* --- Nội dung và CTA --- */
+  .hero-content {
+    flex: 1;
+    max-width: 50%;
+  }
+
+  .hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--hero-text-dark);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+    color: var(--hero-text-dark);
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  .hero-cta {
+    flex: 1;
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-logo {
+    display: inline-flex;
+    font-size: 80px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .hero-logo span {
+    padding: 5px 20px;
+  }
+
+  .logo-hc {
+    background-color: var(--logo-teal);
+    color: var(--logo-dark-gray);
+  }
+
+  .logo-tech {
+    background-color: var(--logo-dark-gray);
+    color: var(--logo-teal);
+  }
+
+  .hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+  }
+
+  /* --- Kiểu nút bấm (Buttons) --- */
+  .btn {
+    padding: 12px 24px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: 2px solid transparent;
+  }
+
+  .btn-primary {
+    background-color: var(--hero-primary-blue);
+    color: #fff;
+    border-color: var(--hero-primary-blue);
+  }
+
+  .btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background-color: #fff;
+    color: var(--hero-primary-blue);
+    border-color: var(--hero-primary-blue);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--hero-primary-blue);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* --- HIỆU ỨNG FADE-IN --- */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-title {
+    animation: fadeIn 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .hero-description {
+    animation: fadeIn 0.8s ease-out 0.4s forwards;
+    opacity: 0;
+  }
+
+  .hero-logo {
+    animation: fadeIn 0.8s ease-out 0.6s forwards;
+    opacity: 0;
+  }
+
+  .hero-buttons {
+    animation: fadeIn 0.8s ease-out 0.8s forwards;
+    opacity: 0;
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 992px) {
+    .hero-title {
+      font-size: 36px;
+    }
+    .hero-logo {
+      font-size: 60px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-container {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .hero-content,
+    .hero-cta {
+      max-width: 100%;
+    }
+
+    .hero-cta {
+      margin-top: 40px;
+    }
+  }
+</style>

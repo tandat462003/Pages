@@ -1,0 +1,54 @@
+---
+// src/components/AboutSection.astro
+// Component này hiển thị phần giới thiệu "Về HCTECH".
+// Nó có một 'id' để có thể điều hướng tới từ menu.
+---
+
+<section id="ve-chung-toi" class="section about-section">
+  <div class="container">
+    <h2 class="section-title">Về HCTECH</h2>
+    <p class="about-description">
+      HCTECH là đơn vị tiên phong trong lĩnh vực AI và chuyển đổi số tại Việt
+      Nam, với sứ mệnh đồng hành cùng doanh nghiệp, tổ chức và chính quyền kiến
+      tạo xã hội số hiện đại, thông minh và bền vững.
+      <br /><br />
+      Chúng tôi tập trung phát triển các giải pháp công nghệ đột phá, lấy khách hàng
+      làm trung tâm, cam kết mang lại giá trị thực tiễn và hiệu quả vượt trội cho
+      đối tác. Đội ngũ chuyên gia của HCTECH luôn đổi mới, sáng tạo và tận tâm vì
+      sự thành công của khách hàng.
+    </p>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding: 80px 0;
+    background-color: #ffffff;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem; /* 40px */
+    font-weight: 700;
+    color: #2c3e50; /* Màu xám đậm cho tiêu đề */
+    margin-bottom: 40px;
+  }
+
+  /* Giới hạn chiều rộng của văn bản để dễ đọc hơn */
+  .about-section .container {
+    max-width: 800px;
+  }
+
+  .about-description {
+    text-align: center;
+    font-size: 1.1rem; /* 18px */
+    line-height: 1.8;
+    color: ##3d6fd4; /* Màu xám cho chữ thường */
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+// src/components/WhyChooseUsSection.astro
+const reasons = [
+  {
+    icon: "fa-solid fa-user-tie",
+    title: "Chuyên nghiệp",
+    description:
+      "Đội ngũ nhân sự chuyên nghiệp, nhiệt huyết với trình độ chuyên môn cao, luôn sẵn sàng lắng nghe và đưa ra giải pháp phù hợp cho từng khách hàng.",
+  },
+  {
+    icon: "fa-solid fa-award",
+    title: "Chất lượng",
+    description:
+      "Cam kết chất lượng theo tiêu chuẩn của ngành, đem lại sự tin cậy và sự hài lòng ở mức độ cao nhất.",
+  },
+  {
+    icon: "fa-solid fa-lightbulb",
+    title: "Sáng tạo",
+    description:
+      "Không ngừng đổi mới và phát triển, mang đến những giải pháp công nghệ đột phá, dẫn đầu xu hướng thị trường.",
+  },
+];
+---
+
+<section id="why-choose-us" class="section">
+  <div class="section-banner-header">
+    <div class="container">
+      <h2 class="banner-title">Tại sao chọn HCTECH?</h2>
+      <p class="banner-subtitle">
+        HCTECH - Đối tác tin cậy với 10 năm kinh nghiệm trong lĩnh vực giải pháp
+        công nghệ AI và chuyển đổi số
+      </p>
+    </div>
+  </div>
+
+  <div class="container grid-container">
+    <div class="grid">
+      {
+        reasons.map((reason) => (
+          <div class="card">
+            <div class="icon-wrapper">
+              <i class={reason.icon} />
+            </div>
+            <h3>{reason.title}</h3>
+            <p>{reason.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding: 0; /* Bỏ padding của section cha */
+    background-color: #ffffff;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  /* --- CSS MỚI CHO BANNER HEADER --- */
+  .section-banner-header {
+    padding: 80px 0;
+    text-align: center;
+    background: linear-gradient(120deg, #e3f2fd 0%, #d1eaff 100%);
+  }
+  .banner-title {
+    font-size: 2.75rem; /* 44px */
+    font-weight: 700;
+    color: #333d48;
+    margin: 0 0 15px 0;
+  }
+  .banner-subtitle {
+    font-size: 1.1rem;
+    color: #0056b3;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* --- CSS CŨ ĐÃ ĐƯỢC CẬP NHẬT --- */
+  .grid-container {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .card {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 40px -10px rgba(75, 108, 153, 0.1);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+  }
+  .icon-wrapper {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 25px;
+    background-color: #eaf2f8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-wrapper i {
+    font-size: 28px;
+    color: #0056b3;
+  }
+  h3 {
+    font-size: 1.25rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+  }
+  p {
+    line-height: 1.7;
+    color: #556270;
+  }
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,273 @@
+---
+import Layout from "../layouts/Layout.astro";
+import DongHanhSection from "../components/DongHanhSection.astro";
+import LienHeSection from "../components/LienHeSection.astro";
+import FeaturesSection from "../components/FeaturesSection.astro";
+import ViolationsSection from "../components/section/ViolationsSection.astro";
+import BenefitsSection from "../components/BenefitsSection.astro";
+import { ROUTES } from "../data/routes";
+---
+
+<Layout title="Giải pháp Camera Giám sát ATGT - HCTECH">
+  <main class="solution-page">
+    <section class="bannerSection">
+      <div class="container">
+        <div class="contentWrapper">
+          <p class="breadcrumb">HCTECH</p>
+          <h1 class="title">Camera AI Phát hiện Vi phạm Giao thông</h1>
+          <p class="description">
+            Giải pháp camera thông minh giúp phát hiện và xử lý vi phạm giao
+            thông chính xác, hiệu quả.
+          </p>
+          <a href={ROUTES.CONTACT} class="ctaButton">
+            <span>Liên hệ ngay</span>
+            <i class="fa-solid fa-chevron-right cta-icon"></i>
+          </a>
+        </div>
+        <div class="imageWrapper">
+          <img
+            src="/src/assets/images/atgt.webp"
+            alt="Camera AI giám sát giao thông"
+            class="bannerImage"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-status-goal">
+      <div class="container">
+        <h2 class="section-title">Hiện trạng và Mục tiêu</h2>
+        <div class="status-goal-grid">
+          <div class="status-card">
+            <h3>Hiện trạng</h3>
+            <ul>
+              <li>
+                <i class="fa-regular fa-circle-xmark icon-fa status-icon"></i>
+                Tình trạng vi phạm giao thông diễn biến phức tạp.
+              </li>
+              <li>
+                <i class="fa-regular fa-circle-xmark icon-fa status-icon"></i>
+                Lực lượng chức năng mỏng, khó giám sát 24/7.
+              </li>
+              <li>
+                <i class="fa-regular fa-circle-xmark icon-fa status-icon"></i>
+                Xử lý vi phạm thủ công, tốn thời gian, dễ sai sót.
+              </li>
+            </ul>
+          </div>
+          <div class="goal-card">
+            <h3>Mục tiêu</h3>
+            <ul>
+              <li>
+                <i class="fa-regular fa-circle-check icon-fa goal-icon"></i>
+                Nâng cao ý thức chấp hành luật giao thông.
+              </li>
+              <li>
+                <i class="fa-regular fa-circle-check icon-fa goal-icon"></i>
+                Giảm thiểu tai nạn, ùn tắc giao thông.
+              </li>
+              <li>
+                <i class="fa-regular fa-circle-check icon-fa goal-icon"></i>
+                Hiện đại hóa công tác tuần tra, kiểm soát và xử lý vi phạm.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FeaturesSection />
+    <ViolationsSection />
+    <BenefitsSection />
+
+    <DongHanhSection />
+    <LienHeSection />
+  </main>
+</Layout>
+
+<style>
+  /* Cập nhật toàn bộ khối CSS này */
+  .solution-page {
+    font-family: system-ui, sans-serif;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+  section {
+    padding: 60px 0;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 40px;
+  }
+
+  /* Hero Section */
+  .bannerSection {
+    background: linear-gradient(90deg, #e0f7ff 0%, #e6f3ff 100%);
+    padding: 80px 0;
+    overflow: hidden;
+  }
+  .bannerSection .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .contentWrapper {
+    flex: 1;
+    max-width: 50%;
+    animation: slideInLeft 0.8s ease-out forwards;
+  }
+  .imageWrapper {
+    flex: 1;
+    max-width: 50%;
+    animation: fadeIn 1s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+  .bannerImage {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  .ctaButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #007bff;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .ctaButton:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+  }
+  .breadcrumb {
+    color: #6b7280;
+    margin-bottom: 12px;
+  }
+  .title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: #0d2e61;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .description {
+    font-size: 1.125rem;
+    color: #4b5563;
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Status & Goal Section */
+  .section-status-goal {
+    background-color: #f9fafb;
+  }
+  .status-goal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .status-card,
+  .goal-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+  .status-card h3,
+  .goal-card h3 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  .status-card ul,
+  .goal-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .status-card li,
+  .goal-card li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 1rem;
+    color: #374151;
+  }
+  .icon-fa {
+    font-size: 1.5rem;
+  }
+  .status-card li .status-icon {
+    color: #ef4444; /* Red */
+  }
+  .goal-card li .goal-icon {
+    color: #22c55e; /* Green */
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+      text-align: center;
+    }
+    .contentWrapper,
+    .imageWrapper {
+      max-width: 100%;
+    }
+    .imageWrapper {
+      margin-top: 40px;
+    }
+    .title {
+      font-size: 2rem;
+    }
+    .page-hero .container {
+      flex-direction: column;
+      text-align: center;
+    }
+    .status-goal-grid {
+      grid-template-columns: 1fr;
+    }
+    .violation-item {
+      flex-basis: calc(50% - 10px);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .violation-item {
+      flex-basis: 100%;
+    }
+  }
+</style>

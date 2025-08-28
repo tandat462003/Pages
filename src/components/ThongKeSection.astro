@@ -1,0 +1,149 @@
+---
+import SectionTitle from './SectionTitle.astro';
+
+interface Stat {
+  icon: string;
+  iconBgColor: string;
+  iconColor: string;
+  number: string;
+  numberColor: string;
+  text: string;
+}
+
+const stats: Stat[] = [
+  {
+    icon: 'fa-suitcase',
+    iconBgColor: '#e0f0ff',
+    iconColor: '#3076ff',
+    number: '10+',
+    numberColor: '#3076ff',
+    text: 'Năm kinh nghiệm',
+  },
+  {
+    icon: 'fa-newspaper',
+    iconBgColor: '#e0ffec',
+    iconColor: '#36c66c',
+    number: '100+',
+    numberColor: '#36c66c',
+    text: 'Khách hàng tin tưởng',
+  },
+  {
+    icon: 'fa-heart',
+    iconBgColor: '#f7e7ff',
+    iconColor: '#b452e8',
+    number: '200+',
+    numberColor: '#b452e8',
+    text: 'Dự án thành công',
+  },
+  {
+    icon: 'fa-rocket',
+    iconBgColor: '#fff1e0',
+    iconColor: '#ff9030',
+    number: '24/7',
+    numberColor: '#ff9030',
+    text: 'Hỗ trợ & đồng hành',
+  },
+];
+---
+
+<section class="stats-section">
+  <div class="container">
+    <SectionTitle title="HCTECH trong con số" />
+    <p class="section-subtitle">
+      Hơn 10 năm kinh nghiệm đồng hành cùng khách hàng trong hành trình chuyển đổi số
+    </p>
+    <div class="stats-grid">
+      {
+        stats.map((stat) => (
+          <div class="stat-item">
+            <div class="icon-wrapper" style={`background-color: ${stat.iconBgColor};`}>
+              <i class={`fa-solid ${stat.icon}`} style={`color: ${stat.iconColor};`} />
+            </div>
+            <div class="stat-number" style={`color: ${stat.numberColor};`}>
+              {stat.number}
+            </div>
+            <div class="stat-text">{stat.text}</div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .stats-section {
+    background-color: #ebf5fe;
+    padding: 80px 0;
+  }
+  .section-subtitle {
+    text-align: center;
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    margin: -30px auto 50px;
+    line-height: 1.5;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding: 0 15px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .stat-item {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    /* Tinh chỉnh đổ bóng để mềm mại hơn */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    padding: 40px 20px;
+    text-align: center;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .stat-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  .icon-wrapper {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    /* Sử dụng gradient mờ để tạo hiệu ứng chuyển màu */
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.4), rgba(0, 0, 0, 0.05));
+  }
+  .icon-wrapper i {
+    font-size: 28px;
+  }
+  .stat-number {
+    font-size: 2.2rem;
+    font-weight: 800; /* Tăng độ đậm của số */
+    margin: 0 0 5px 0;
+  }
+  .stat-text {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+  }
+  @media (max-width: 576px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+    .section-subtitle {
+      font-size: 0.9rem;
+    }
+  }
+</style>

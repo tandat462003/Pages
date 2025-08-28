@@ -1,0 +1,120 @@
+---
+// src/components/CoreValuesSection.astro
+
+// 1. Tạo mảng dữ liệu để quản lý nội dung và icon
+const coreValues = [
+  {
+    icon: "fa-solid fa-shield-halved",
+    title: "Trust & Integrity",
+    description:
+      "Uy tín và liêm chính là nền tảng cho mọi hoạt động của chúng tôi.",
+  },
+  {
+    icon: "fa-solid fa-lightbulb",
+    title: "Innovation",
+    description:
+      "Không ngừng đổi mới, sáng tạo để mang lại các giải pháp công nghệ đột phá.",
+  },
+  {
+    icon: "fa-solid fa-gem",
+    title: "Excellence",
+    description:
+      "Chất lượng vượt trội trong từng sản phẩm, dịch vụ mang đến cho khách hàng.",
+  },
+];
+---
+
+<section id="gia-tri-cot-loi" class="section">
+  <div class="container">
+    <h2 class="section-title">Giá trị cốt lõi</h2>
+    <div class="grid">
+      {/* 2. Dùng map() để lặp qua mảng và render các card */}
+      {
+        coreValues.map((value) => (
+          <div class="card">
+            <div class="icon-wrapper">
+              <i class={value.icon} />
+            </div>
+
+            <h3>{value.title}</h3>
+            <p>{value.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding: 80px 0;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 60px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  /* --- CSS Nâng cấp cho Card --- */
+  .card {
+    background: #fff;
+    padding: 40px 30px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 86, 179, 0.1);
+  }
+
+  /* --- CSS Mới cho Icon --- */
+  .icon-wrapper {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 30px auto;
+    background-color: #eaf2f8; /* Màu nền xanh dương nhạt */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-wrapper i {
+    font-size: 28px;
+    color: #0056b3; /* Màu xanh dương chính */
+  }
+
+  /* --- CSS cho Chữ --- */
+  h3 {
+    font-size: 1.5rem;
+    color: #0056b3; /* Cho màu chữ trùng với màu icon */
+    margin-top: 0;
+    margin-bottom: 15px;
+  }
+  p {
+    color: #555;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

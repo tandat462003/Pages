@@ -1,0 +1,41 @@
+---
+// src/pages/gioi-thieu.astro
+
+// 1. Import Layout
+import Layout from "../layouts/Layout.astro";
+
+// 2. Import tất cả các component cần thiết. Thứ tự import không quan trọng.
+import AboutSection from "../components/AboutSection.astro";
+import LienHeSection from "../components/LienHeSection.astro";
+import ThongKeSection from "../components/ThongKeSection.astro";
+import DongHanhSection from "../components/DongHanhSection.astro";
+import HeroSection from "../components/HeroSection.astro";
+import WhyChooseUsSection from "../components/WhyChooseUsSection.astro";
+import VisionMissionSection from "../components/VisionMissionSection.astro";
+import CoreValuesSection from "../components/CoreValuesSection.astro";
+import TeamSection from "../components/TeamSection.astro";
+---
+
+<Layout title="Trang Giới Thiệu - HCTECH">
+  <main>
+    {/* Thứ tự sử dụng component ở đây RẤT QUAN TRỌNG */}
+
+    <HeroSection />
+
+    <AboutSection />
+
+    <WhyChooseUsSection />
+
+    <ThongKeSection />
+
+    <VisionMissionSection />
+
+    <CoreValuesSection />
+
+    <TeamSection />
+
+    <DongHanhSection />
+
+    <LienHeSection />
+  </main>
+</Layout>

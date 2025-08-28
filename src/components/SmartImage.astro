@@ -1,0 +1,66 @@
+---
+// src/components/SmartImage.astro
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: string | ImageMetadata;
+  alt: string;
+  width?: number;
+  height?: number;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const { src, alt, width, height, class: className, loading = 'lazy' } = Astro.props;
+
+// --- Logic xác định nguồn hình ảnh ---
+// Astro Image chỉ xử lý các hình ảnh đã được import
+const isProcessedImage = typeof src !== 'string';
+---
+
+<div class="image-wrapper">
+  {
+    isProcessedImage ? (
+      // TRƯỜNG HỢP 1: HÌNH ẢNH TỪ `src/assets` (ĐÃ ĐƯỢC IMPORT)
+      // Astro sẽ tự động tối ưu hóa (nén, chuyển webp, tạo srcset)
+      <Image
+        src={src as ImageMetadata}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        class={className}
+      />
+    ) : (
+      // TRƯỜNG HỢP 2 & 3: HÌNH ẢNH TỪ WEB HOẶC `public/` (ĐƯỜNG DẪN CHUỖI)
+      // Sử dụng thẻ <img> tiêu chuẩn.
+      <img
+        src={src as string}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        class={className}
+        decoding="async"
+      />
+    )
+  }
+</div>
+
+<style>
+  /* Hiệu ứng placeholder trong khi ảnh đang tải */
+  .image-wrapper {
+    display: block;
+    background-color: #f0f0f0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .image-wrapper img,
+  .image-wrapper picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
